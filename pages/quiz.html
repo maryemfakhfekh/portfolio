@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quiz sur les bases du web : testez vos connaissances en HTML, CSS et JavaScript.">
+  <title>Quiz Web | Maryem Fakhfekh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Sora:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/quiz.js" defer></script>
+</head>
+<body class="page-quiz">
+<div data-partial="header"></div>
+
+  <main>
+    <section class="page-section">
+      <div class="page-head">
+        <h1>Quiz <span>Web</span></h1>
+        <p>Teste tes connaissances en HTML, CSS et JavaScript.</p>
+      </div>
+
+      <div class="quiz-app">
+
+        <!-- Écran de démarrage -->
+        <article class="quiz-card quiz-start" id="ecran-debut">
+          <div class="quiz-emoji" aria-hidden="true">🚀</div>
+          <h2>Prêt(e) à relever le défi ?</h2>
+          <p>Des points, des séries 🔥 et un badge à décrocher.</p>
+          <ul class="quiz-chips" aria-label="Informations sur le quiz">
+            <li>10 questions</li>
+            <li>HTML · CSS · JavaScript</li>
+            <li>≈ 2 min</li>
+          </ul>
+          <button type="button" class="btn btn-primary" id="btn-commencer">Commencer le quiz &rarr;</button>
+        </article>
+
+        <!-- Quiz -->
+        <form class="quiz-card" id="quiz-form" hidden>
+          <div class="progress" role="progressbar" aria-label="Progression du quiz">
+            <div class="progress-bar" id="barre"></div>
+          </div>
+
+          <div class="quiz-top">
+            <span class="q-badge" id="compteur">Question 1 / 10</span>
+            <span class="quiz-stats">⭐ <b id="score-live">0</b> &nbsp;·&nbsp; 🔥 <b id="serie">0</b></span>
+          </div>
+
+          <div class="question" role="group" aria-labelledby="enonce">
+            <h2 id="enonce"></h2>
+            <div class="options" id="options"></div>
+          </div>
+
+          <p class="feedback" id="feedback" aria-live="polite" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-wide" id="btn-valider">Valider ma réponse</button>
+        </form>
+
+        <!-- Résultat -->
+        <article class="quiz-card quiz-result" id="resultat" aria-live="polite" hidden>
+          <h2>Ton résultat</h2>
+          <div class="score-ring" id="anneau">
+            <span id="score-final">0 / 10</span>
+          </div>
+          <p class="badge" id="badge"></p>
+          <p id="message"></p>
+          <p class="best-streak" id="meilleure-serie"></p>
+
+          <h3>Récapitulatif et bonnes réponses</h3>
+          <ol class="recap" id="recap"></ol>
+
+          <button type="button" class="btn btn-primary" id="btn-rejouer">Rejouer 🔁</button>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
