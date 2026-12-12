@@ -65,34 +65,34 @@ async function chargerSection(el) {
   }
 }
 
-// Formulaire de contact (fonctionne sur contact.html ET sur l'accueil)
-document.addEventListener('submit', async (e) => {
+// Formulaire de contact : ouvre le logiciel de mail avec le message pré-rempli
+// (fonctionne sur contact.html ET sur l'accueil)
+document.addEventListener('submit', (e) => {
   if (e.target.id !== 'contact-form') return;
   e.preventDefault();
 
   const form = e.target;
+  const nom = form.querySelector('#name').value.trim();
+  const email = form.querySelector('#email').value.trim();
+  const sujet = form.querySelector('#subject').value.trim();
+  const message = form.querySelector('#message').value.trim();
 
-  try {
-    const res = await fetch('https://formspree.io/f/VOTRE_ID', {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    });
+  const corps = message + '\n\n---\nNom : ' + nom + '\nEmail : ' + email;
 
-    if (!res.ok) throw new Error('Envoi refusé');
+  const lien =
+    'mailto:maryemfakhfekh1@gmail.com' +
+    '?subject=' + encodeURIComponent(sujet) +
+    '&body=' + encodeURIComponent(corps);
 
-    alert('Merci, votre message a été envoyé !');
-    form.reset();
-  } catch (erreur) {
-    console.error(erreur);
-    alert("L'envoi a échoué. Écrivez-moi à maryemfakhfekh1@gmail.com");
-  }
+  window.location.href = lien;
+  form.reset();
 });
 
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-partial]').forEach(chargerPartial);
   document.querySelectorAll('[data-include]').forEach(chargerSection);
 });
+
 // Texte animé sur la page d'accueil
 document.addEventListener('DOMContentLoaded', () => {
   const zone = document.getElementById('texte-anime');

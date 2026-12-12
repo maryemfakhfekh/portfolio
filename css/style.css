@@ -334,25 +334,57 @@ main {
 .hero figure {
     flex-shrink: 0;
     position: relative;
+    isolation: isolate;
+    margin-right: 14px;
+}
+
+/* Grille de points, décalée en bas à droite */
+.hero figure::before {
+    content: "";
+    position: absolute;
+    right: -34px;
+    bottom: -34px;
+    width: 58%;
+    height: 58%;
+    z-index: 0;
+    background-image: radial-gradient(var(--primary) 1.6px, transparent 1.9px);
+    background-size: 16px 16px;
+    opacity: 0.4;
+}
+
+/* Coins de cadrage (haut gauche + bas droite) */
+.hero figure::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--primary-dark), var(--primary-dark)) top left / 46px 3px no-repeat,
+        linear-gradient(var(--primary-dark), var(--primary-dark)) top left / 3px 46px no-repeat,
+        linear-gradient(var(--primary-dark), var(--primary-dark)) bottom right / 46px 3px no-repeat,
+        linear-gradient(var(--primary-dark), var(--primary-dark)) bottom right / 3px 46px no-repeat;
+    transition: inset 0.4s ease;
 }
 
 .hero figure img {
-    width: 320px;
-    height: 320px;
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 300px;
+    height: auto;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: 50%;
-    border: 6px solid #FFFFFF;
-    outline: 3px solid var(--primary);
-    outline-offset: 6px;
-    box-shadow: 0 16px 40px rgba(32, 54, 75, 0.15);
-    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    object-position: center top;
+    border: none;
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(32, 54, 75, 0.18);
 }
 
-.hero figure img:hover {
-    transform: scale(1.045) rotate(2deg);
-    box-shadow: 0 18px 40px rgba(181, 81, 107, 0.3);
+/* Au survol, le cadre se resserre */
+.hero figure:hover::after {
+    inset: -8px;
 }
-
 
 /* ===== 6. BOUTONS + RÉSEAUX ===== */
 
@@ -2237,3 +2269,152 @@ body.page-quiz::before {
     transform: translateY(15px);
     transition: none;
 }
+/* ===== 19. MODE SOMBRE ===== */
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --primary: #B5566A;
+    --primary-dark: #E39AA8;   /* utilisé pour le texte coloré */
+    --secondary: #E6EDF3;      /* titres */
+    --secondary-light: #A9BCCB;
+    --accent: #4A2A33;
+
+    --text: #C5D0DA;
+    --muted: #8FA0B0;
+
+    --background: #111A24;
+    --surface: #1A2635;
+    --surface-alt: #243446;
+    --border: #2E4156;
+
+    --shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+body {
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ----- Éléments à fond bordeaux : on garde un bordeaux foncé ----- */
+[data-theme="dark"] .main-nav a.nav-quiz,
+[data-theme="dark"] .main-nav a.nav-quiz:hover,
+[data-theme="dark"] .main-nav a.nav-quiz.active,
+[data-theme="dark"] .main-nav a.nav-cta,
+[data-theme="dark"] .main-nav a.nav-cta:hover,
+[data-theme="dark"] .cert-pill,
+[data-theme="dark"] .cert-modal-close,
+[data-theme="dark"] .btn-send,
+[data-theme="dark"] .footer-socials a:hover {
+    background: #8B3A47;
+    border-color: #8B3A47;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .timeline-item.current .timeline-dot,
+[data-theme="dark"] .option:has(input:checked) .option-letter {
+    background: #8B3A47;
+    border-color: #8B3A47;
+    color: #FFFFFF;
+}
+
+/* ----- Boutons ----- */
+[data-theme="dark"] .btn-primary {
+    background: #8B3A47;
+    border-color: #8B3A47;
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .btn-primary:hover,
+[data-theme="dark"] .btn-send:hover {
+    background: #B5566A;
+    border-color: #B5566A;
+}
+
+[data-theme="dark"] .btn-secondary,
+[data-theme="dark"] .socials a {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--secondary);
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+    background: var(--surface-alt);
+    border-color: var(--primary);
+}
+
+[data-theme="dark"] .socials a:hover {
+    background: #8B3A47;
+    border-color: #8B3A47;
+    color: #FFFFFF;
+}
+
+/* ----- Footer ----- */
+[data-theme="dark"] .footer-inner {
+    background:
+        radial-gradient(circle at 90% 0%, rgba(181, 86, 106, 0.18), transparent 45%),
+        #0C131B;
+    border-color: var(--border);
+}
+
+/* ----- Quiz ----- */
+[data-theme="dark"] .page-quiz .page-head h1 span,
+[data-theme="dark"] .page-quiz .page-head p {
+    color: #EBCDD1;
+}
+
+[data-theme="dark"] .page-quiz .quiz-card {
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .option.correct,
+[data-theme="dark"] .recap li.correct {
+    background: #12301F;
+    color: #7FDDAA;
+}
+
+[data-theme="dark"] .option.incorrect,
+[data-theme="dark"] .recap li.incorrect {
+    background: #3A1717;
+    color: #F29A9A;
+}
+
+[data-theme="dark"] .feedback.ok {
+    background: #12301F;
+    color: #7FDDAA;
+}
+
+[data-theme="dark"] .feedback.ko {
+    background: #3A1717;
+    color: #F29A9A;
+}
+
+/* ----- Bouton de bascule ----- */
+.theme-toggle {
+    position: fixed;
+    right: 1.2rem;
+    bottom: 1.2rem;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: var(--secondary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-3px) rotate(12deg);
+    color: var(--primary-dark);
+}
+
+.theme-toggle .icon-sun { display: none; }
+
+[data-theme="dark"] .theme-toggle .icon-sun  { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
