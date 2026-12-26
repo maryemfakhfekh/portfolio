@@ -1,121 +1,171 @@
-// Dans pages/ on remonte d'un dossier, à la racine non
-const dansPages = location.pathname.includes('/pages/');
-const racine = dansPages ? '../' : '';
+/* ===== Chargement des pages et formulaire ===== */
 
-// Charge le header / footer partagés dans un élément [data-partial]
-async function chargerPartial(el) {
-  try {
-    const res = await fetch(racine + 'pages/' + el.dataset.partial + '.html');
-    if (!res.ok) throw new Error('Fichier introuvable : ' + el.dataset.partial);
-    el.innerHTML = await res.text();
+// Dans pages/ on remonte d'un dossier
+var dansPages = location.pathname.includes('/pages/');
+var racine = '';
+if (dansPages) {
+  racine = '../';
+}
 
-    // Page courante, au même format que les liens du partial
-    const fichier = location.pathname.split('/').pop();
-    const pageCourante = dansPages ? 'pages/' + fichier : 'index.html';
+// Charge le header ou le footer
+function chargerPartial(element) {
+  var nom = element.getAttribute('data-partial');
 
-    el.querySelectorAll('a[href]').forEach((a) => {
-      const href = a.getAttribute('href');
-      if (/^(https?:|mailto:|tel:|#)/.test(href)) return;
-
-      // Lien actif (sans ancre) = page courante
-      if (href === pageCourante) a.classList.add('active');
-
-      // Préfixe selon le dossier de la page
-      a.setAttribute('href', racine + href);
+  fetch(racine + 'pages/' + nom + '.html')
+    .then(function (reponse) {
+      if (!reponse.ok) throw new Error('Fichier introuvable : ' + nom);
+      return reponse.text();
+    })
+    .then(function (html) {
+      element.innerHTML = html;
+      corrigerLiens(element);
+      majLienActif();
+    })
+    .catch(function (erreur) {
+      console.error(erreur);
     });
-  } catch (erreur) {
-    console.error('Erreur de chargement :', erreur);
+}
+
+// Adapte les liens au dossier de la page
+function corrigerLiens(element) {
+  var pageCourante = 'index.html';
+  if (dansPages) {
+    pageCourante = 'pages/' + location.pathname.split('/').pop();
+  }
+
+  var liens = element.querySelectorAll('a[href]');
+
+  for (var i = 0; i < liens.length; i++) {
+    var href = liens[i].getAttribute('href');
+
+    // liens externes, mail, téléphone, ancres : on ne change rien
+    if (href.startsWith('http') || href.startsWith('mailto:') ||
+        href.startsWith('tel:') || href.startsWith('#')) {
+      continue;
+    }
+
+    if (href === pageCourante) {
+      liens[i].classList.add('active');
+    }
+
+    liens[i].setAttribute('href', racine + href);
   }
 }
 
-// Charge le contenu d'une autre page dans un élément [data-include]
-async function chargerSection(el) {
-  try {
-    const res = await fetch(el.dataset.include);
-    if (!res.ok) throw new Error('Fichier introuvable : ' + el.dataset.include);
+// Charge une section dans la page d'accueil
+function chargerSection(element) {
+  var fichier = element.getAttribute('data-include');
 
-    const html = await res.text();
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    const section = doc.querySelector('main .page-section');
-    if (!section) return;
-
-    // h1 -> h2 : un seul h1 sur la page d'accueil (on garde le <span> coloré)
-    const h1 = section.querySelector('h1');
-    if (h1) {
-      const h2 = document.createElement('h2');
-      h2.id = h1.id;
-      h2.innerHTML = h1.innerHTML;
-      h1.replaceWith(h2);
-    }
-
-    // Corrige les chemins des images et vidéos sur l'accueil
-    section.querySelectorAll('[src^="../"]').forEach((media) => {
-      media.setAttribute('src', media.getAttribute('src').slice(3));
+  fetch(fichier)
+    .then(function (reponse) {
+      if (!reponse.ok) throw new Error('Fichier introuvable : ' + fichier);
+      return reponse.text();
+    })
+    .then(function (html) {
+      ajouterSection(element, html);
+    })
+    .catch(function (erreur) {
+      console.error(erreur);
+      element.innerHTML = '<p style="text-align:center">Impossible de charger cette section. Ouvre le site avec Live Server.</p>';
     });
+}
 
-    el.appendChild(section);
+function ajouterSection(element, html) {
+  var page = new DOMParser().parseFromString(html, 'text/html');
+  var section = page.querySelector('main .page-section');
+  if (!section) return;
 
-    // Si on arrive avec index.html#section, on descend une fois le contenu chargé
-    if (location.hash === '#' + el.id) {
-      el.scrollIntoView();
-    }
-  } catch (erreur) {
-    console.error('Erreur de chargement :', erreur);
-    el.innerHTML = '<p style="text-align:center;padding:2rem">Impossible de charger cette section. Ouvre le site avec Live Server.</p>';
+  // un seul h1 sur l'accueil : on transforme en h2
+  var h1 = section.querySelector('h1');
+  if (h1) {
+    var h2 = document.createElement('h2');
+    h2.id = h1.id;
+    h2.innerHTML = h1.innerHTML;
+    h1.replaceWith(h2);
+  }
+
+  // corrige les chemins des images et vidéos
+  var medias = section.querySelectorAll('[src^="../"]');
+  for (var i = 0; i < medias.length; i++) {
+    medias[i].setAttribute('src', medias[i].getAttribute('src').slice(3));
+  }
+
+  element.appendChild(section);
+
+  if (location.hash === '#' + element.id) {
+    element.scrollIntoView();
   }
 }
 
-// Formulaire de contact : ouvre le logiciel de mail avec le message pré-rempli
-// (fonctionne sur contact.html ET sur l'accueil)
-document.addEventListener('submit', (e) => {
-  if (e.target.id !== 'contact-form') return;
-  e.preventDefault();
+// Souligne le lien de la section visible
+function majLienActif() {
+  if (!document.getElementById('parcours')) return;
 
-  const form = e.target;
-  const nom = form.querySelector('#name').value.trim();
-  const email = form.querySelector('#email').value.trim();
-  const sujet = form.querySelector('#subject').value.trim();
-  const message = form.querySelector('#message').value.trim();
+  var ids = ['parcours', 'experience', 'projets', 'competences', 'certificats', 'associatif', 'contact'];
+  var courant = '';
 
-  const corps = message + '\n\n---\nNom : ' + nom + '\nEmail : ' + email;
+  for (var i = 0; i < ids.length; i++) {
+    var section = document.getElementById(ids[i]);
+    if (section && section.getBoundingClientRect().top <= 150) {
+      courant = ids[i];
+    }
+  }
 
-  const lien =
-    'mailto:maryemfakhfekh1@gmail.com' +
+  // tout en bas : Contact
+  if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.body.scrollHeight - 5) {
+    courant = 'contact';
+  }
+
+  var liens = document.querySelectorAll('.main-nav a');
+
+  for (var j = 0; j < liens.length; j++) {
+    var href = liens[j].getAttribute('href');
+
+    if (href.includes('#') || href.endsWith('index.html')) {
+      var cible = href.split('#')[1] || '';
+
+      if (cible === courant) {
+        liens[j].classList.add('active');
+      } else {
+        liens[j].classList.remove('active');
+      }
+    }
+  }
+}
+
+// Formulaire : ouvre le mail avec le message pré-rempli
+function envoyerMessage(event) {
+  if (event.target.id !== 'contact-form') return;
+  event.preventDefault(); // pas de rechargement
+
+  var form = event.target;
+  var nom = form.querySelector('#name').value.trim();
+  var email = form.querySelector('#email').value.trim();
+  var sujet = form.querySelector('#subject').value.trim();
+  var message = form.querySelector('#message').value.trim();
+
+  var corps = message + '\n\n---\nNom : ' + nom + '\nEmail : ' + email;
+
+  window.location.href = 'mailto:maryemfakhfekh1@gmail.com' +
     '?subject=' + encodeURIComponent(sujet) +
     '&body=' + encodeURIComponent(corps);
 
-  window.location.href = lien;
-  form.reset();
-});
+  event.target.reset();
+}
 
-document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('[data-partial]').forEach(chargerPartial);
-  document.querySelectorAll('[data-include]').forEach(chargerSection);
-});
+// Au chargement de la page
+function demarrer() {
+  var partials = document.querySelectorAll('[data-partial]');
+  for (var i = 0; i < partials.length; i++) {
+    chargerPartial(partials[i]);
+  }
 
-// Texte animé sur la page d'accueil
-document.addEventListener('DOMContentLoaded', () => {
-  const zone = document.getElementById('texte-anime');
-  if (!zone) return;
+  var sections = document.querySelectorAll('[data-include]');
+  for (var j = 0; j < sections.length; j++) {
+    chargerSection(sections[j]);
+  }
+}
 
-  const phrases = [
-    'Élève ingénieure en informatique',
-    "Passionnée par l'IA et la data",
-    'Développeuse web et mobile'
-  ];
-  let numero = 0;
-
-  setInterval(() => {
-    zone.classList.add('sortie'); // la phrase disparaît
-
-    setTimeout(() => {
-      numero = (numero + 1) % phrases.length;
-      zone.textContent = phrases[numero];
-      zone.classList.remove('sortie'); // la nouvelle apparaît
-      zone.classList.add('entree');
-
-      zone.offsetHeight; // force le navigateur à appliquer la position de départ
-      zone.classList.remove('entree');
-    }, 400);
-  }, 2500);
-});
+window.addEventListener('scroll', majLienActif);
+document.addEventListener('submit', envoyerMessage);
+document.addEventListener('DOMContentLoaded', demarrer);

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Certificats et formations de Maryem Fakhfekh : IA, cloud, cybersécurité, IoT, data et compétitions IEEE.">
+  <meta name="description" content="Certificats et formations de Maryem Fakhfekh : IA, cloud, data et compétitions IEEE.">
   <title>Certificats | Maryem Fakhfekh</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
   <script src="../js/cert-modal.js" defer></script>
 </head>
 <body>
-<div data-partial="header"></div>
+  <div data-partial="header"></div>
 
   <main>
     <section class="page-section" aria-labelledby="certificats-title">
@@ -25,8 +25,9 @@
       <div class="certs-grid">
 
         <article class="cert-card">
-          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat Computer Vision">
-            <img src="../certificats/cert-computer-vision.png" alt="Certificat Computer Vision" loading="lazy">
+          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat Computer Vision"
+            onclick="ouvrirCert('../certificats/cert-computer-vision.png', 'Computer Vision', '', 'Session consacrée à la vision par ordinateur.')">
+            <img src="../certificats/cert-computer-vision.png" alt="Certificat Computer Vision">
             <span class="cert-zoom" aria-hidden="true"><span class="cert-pill">👁 Voir</span></span>
           </button>
           <div class="cert-body">
@@ -37,20 +38,9 @@
         </article>
 
         <article class="cert-card">
-          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat Kickoff Session AI Bootcamp">
-            <img src="../certificats/cert-kickoff-ai.png" alt="Certificat Kickoff Session AI Bootcamp" loading="lazy">
-            <span class="cert-zoom" aria-hidden="true"><span class="cert-pill">👁 Voir</span></span>
-          </button>
-          <div class="cert-body">
-            <span class="cert-cat">Intelligence artificielle</span>
-            <h2>Kickoff Session — AI Bootcamp</h2>
-            <p class="cert-meta">Session</p>
-          </div>
-        </article>
-
-        <article class="cert-card">
-          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat Generative AI et LLMs">
-            <img src="../certificats/cert-generative-ai.png" alt="Certificat Generative AI et LLMs" loading="lazy">
+          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat Generative AI et LLMs"
+            onclick="ouvrirCert('../certificats/cert-generative-ai.png', 'Generative AI & LLMs', '', 'IA générative et grands modèles de langage.')">
+            <img src="../certificats/cert-generative-ai.png" alt="Certificat Generative AI et LLMs">
             <span class="cert-zoom" aria-hidden="true"><span class="cert-pill">👁 Voir</span></span>
           </button>
           <div class="cert-body">
@@ -61,8 +51,9 @@
         </article>
 
         <article class="cert-card">
-          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat AWS Academy Cloud Foundations">
-            <img src="../certificats/cert-aws.png" alt="Certificat AWS Academy Graduate Cloud Foundations" loading="lazy">
+          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat AWS Cloud Foundations"
+            onclick="ouvrirCert('../certificats/cert-aws.png', 'AWS Academy Graduate – Cloud Foundations', '', 'Les fondamentaux du cloud AWS.')">
+            <img src="../certificats/cert-aws.png" alt="Certificat AWS Academy Cloud Foundations">
             <span class="cert-zoom" aria-hidden="true"><span class="cert-pill">👁 Voir</span></span>
           </button>
           <div class="cert-body">
@@ -73,56 +64,35 @@
         </article>
 
         <article class="cert-card">
-          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat IEEE CyberSecurity Training">
-            <img src="../certificats/cert-cybersecurity.png" alt="Certificat IEEE CyberSecurity Training" loading="lazy">
+          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat Power BI"
+            onclick="ouvrirCert('../certificats/powerbi.jpg', 'Power BI', 'Novembre 2026', 'Cours Power BI de 365 Data Science (12,5 crédits CPE).')">
+            <img src="../certificats/powerbi.jpg" alt="Certificat Power BI">
             <span class="cert-zoom" aria-hidden="true"><span class="cert-pill">👁 Voir</span></span>
           </button>
           <div class="cert-body">
-            <span class="cert-cat">Cybersécurité</span>
-            <h2>IEEE CyberSecurity Training</h2>
-            <p class="cert-meta">IEEE · Workshop</p>
+            <span class="cert-cat">Data</span>
+            <h2>Power BI</h2>
+            <p class="cert-meta">365 Data Science, novembre 2026</p>
           </div>
         </article>
 
         <article class="cert-card">
-          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat Arduino et IoT">
-            <img src="../certificats/cert-arduino-iot.png" alt="Certificat Arduino et IoT" loading="lazy">
-            <span class="cert-zoom" aria-hidden="true"><span class="cert-pill">👁 Voir</span></span>
-          </button>
-          <div class="cert-body">
-            <span class="cert-cat">IoT</span>
-            <h2>Arduino &amp; IoT</h2>
-            <p class="cert-meta">Workshop</p>
-          </div>
-        </article>
-
-        <article class="cert-card">
-          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat Graphic Design">
-            <img src="../certificats/cert-graphic-design.png" alt="Certificat Graphic Design" loading="lazy">
-            <span class="cert-zoom" aria-hidden="true"><span class="cert-pill">👁 Voir</span></span>
-          </button>
-          <div class="cert-body">
-            <span class="cert-cat">Design</span>
-            <h2>Graphic Design</h2>
-            <p class="cert-meta">Certificat</p>
-          </div>
-        </article>
-
-        <article class="cert-card">
-          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat IEEEXtreme 18.0">
-            <img src="../certificats/xtreme.png" alt="Certificat IEEEXtreme 18.0" loading="lazy">
+          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat IEEEXtreme 18.0"
+            onclick="ouvrirCert('../certificats/xtreme.png', 'IEEEXtreme 18.0', '26 octobre 2024', 'Compétition de programmation avec l’équipe Lasmariposas.')">
+            <img src="../certificats/xtreme.png" alt="Certificat IEEEXtreme 18.0">
             <span class="cert-zoom" aria-hidden="true"><span class="cert-pill">👁 Voir</span></span>
           </button>
           <div class="cert-body">
             <span class="cert-cat">Compétition</span>
             <h2>IEEEXtreme 18.0</h2>
-            <p class="cert-meta">IEEE</p>
+            <p class="cert-meta">IEEE, octobre 2024</p>
           </div>
         </article>
 
         <article class="cert-card">
-          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat Introduction aux données et à la science des données">
-            <img src="../certificats/cert-365-data-science.png" alt="Certificat Introduction aux données et à la science des données" loading="lazy">
+          <button type="button" class="cert-thumb" aria-label="Agrandir le certificat Data Science"
+            onclick="ouvrirCert('../certificats/cert-365-data-science.jpg', 'Introduction aux données et à la science des données', '', 'Les bases des données et de la data science.')">
+            <img src="../certificats/cert-365-data-science.jpg" alt="Certificat Introduction à la data science">
             <span class="cert-zoom" aria-hidden="true"><span class="cert-pill">👁 Voir</span></span>
           </button>
           <div class="cert-body">
@@ -133,8 +103,19 @@
         </article>
 
       </div>
+
+      <div id="modal" class="cert-modal">
+        <div class="cert-modal-box">
+          <button type="button" class="cert-modal-close" onclick="fermerCert()" aria-label="Fermer">&times;</button>
+          <img id="modal-img" src="" alt="">
+          <p id="modal-titre" class="cert-modal-caption"></p>
+          <p id="modal-date" class="cert-modal-date"></p>
+          <p id="modal-desc" class="cert-modal-desc"></p>
+        </div>
+      </div>
     </section>
   </main>
+
   <div data-partial="footer"></div>
 </body>
 </html>
