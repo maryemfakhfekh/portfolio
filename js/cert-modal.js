@@ -1,6 +1,11 @@
 /* ===== Pop-up certificats ===== */
 
 function ouvrirCert(image, titre, date, description) {
+  // Sur l'accueil, on enlève le "../" (dansPages vient de main.js)
+  if (!dansPages) {
+    image = image.replace('../', '');
+  }
+
   document.getElementById('modal-img').src = image;
   document.getElementById('modal-img').alt = titre;
   document.getElementById('modal-titre').textContent = titre;
@@ -12,11 +17,3 @@ function ouvrirCert(image, titre, date, description) {
 function fermerCert() {
   document.getElementById('modal').style.display = 'none';
 }
-
-function toucheClavier(event) {
-  if (event.key === 'Escape') {
-    fermerCert();
-  }
-}
-
-document.addEventListener('keydown', toucheClavier);

@@ -9,8 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Sora:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/main.js" defer></script>
-  <script src="../js/cert-modal.js" defer></script>
 </head>
 <body>
   <div data-partial="header"></div>
@@ -19,21 +17,20 @@
     <section class="page-section" aria-labelledby="certificats-title">
       <div class="page-head">
         <h1 id="certificats-title">Mes <span>certificats</span></h1>
-        <p>Formations, ateliers et compétitions suivis en dehors du cursus. Clique sur un certificat pour l'agrandir.</p>
+        <p>Formations, ateliers et compétitions suivis en dehors du cursus.</p>
       </div>
 
       <div class="certs-grid">
 
         <article class="cert-card">
           <button type="button" class="cert-thumb" aria-label="Agrandir le certificat Computer Vision"
-            onclick="ouvrirCert('../certificats/cert-computer-vision.png', 'Computer Vision', '', 'Session consacrée à la vision par ordinateur.')">
+            onclick="ouvrirCert('../certificats/cert-computer-vision.png', 'Computer Vision')">
             <img src="../certificats/cert-computer-vision.png" alt="Certificat Computer Vision">
             <span class="cert-zoom" aria-hidden="true"><span class="cert-pill">👁 Voir</span></span>
           </button>
           <div class="cert-body">
             <span class="cert-cat">Intelligence artificielle</span>
             <h2>Computer Vision</h2>
-            <p class="cert-meta">Session</p>
           </div>
         </article>
 
@@ -46,7 +43,6 @@
           <div class="cert-body">
             <span class="cert-cat">Intelligence artificielle</span>
             <h2>Generative AI &amp; LLMs</h2>
-            <p class="cert-meta">Session</p>
           </div>
         </article>
 
@@ -59,7 +55,6 @@
           <div class="cert-body">
             <span class="cert-cat">Cloud</span>
             <h2>AWS Academy Graduate – Cloud Foundations</h2>
-            <p class="cert-meta">AWS Academy</p>
           </div>
         </article>
 
@@ -72,7 +67,6 @@
           <div class="cert-body">
             <span class="cert-cat">Data</span>
             <h2>Power BI</h2>
-            <p class="cert-meta">365 Data Science, novembre 2026</p>
           </div>
         </article>
 
@@ -85,7 +79,6 @@
           <div class="cert-body">
             <span class="cert-cat">Compétition</span>
             <h2>IEEEXtreme 18.0</h2>
-            <p class="cert-meta">IEEE, octobre 2024</p>
           </div>
         </article>
 
@@ -98,7 +91,6 @@
           <div class="cert-body">
             <span class="cert-cat">Data</span>
             <h2>Introduction aux données et à la science des données</h2>
-            <p class="cert-meta">365 Data Science</p>
           </div>
         </article>
 
@@ -117,5 +109,8 @@
   </main>
 
   <div data-partial="footer"></div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/cert-modal.js"></script>
 </body>
 </html>

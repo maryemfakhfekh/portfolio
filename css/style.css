@@ -1,16 +1,13 @@
 /* ==========================================================
    SOMMAIRE
-   1. Variables          7. Parcours        13. Quiz
-   2. Base               8. Expérience      14. Footer
-   3. Header             9. Projets         15. Bouton thème
-   4. Accueil           10. Compétences     16. Animations
-   5. Boutons           11. Certificats     17. Responsive
-   6. Titres et cartes  12. Contact
+   1. Variables          6. Titres et cartes  11. Certificats
+   2. Base               7. Parcours          12. Contact
+   3. Header             8. Expérience        13. Quiz
+   4. Accueil            9. Projets           14. Footer
+   5. Boutons           10. Compétences       15. Responsive
    ========================================================== */
 
-
 /* ===== 1. VARIABLES ===== */
-
 :root {
     --primary: #8B3A47;
     --primary-dark: #6E2C37;
@@ -21,7 +18,7 @@
     --muted: #66737F;
     --background: #FDF8F8;
     --surface: #FFF;
-    --surface-alt: #F1F3F5;
+    --surface-alt: #F4E6EA;
     --border: #E2E6EA;
     --shadow: 0 6px 20px rgba(27, 42, 58, .07);
     --footer: #1B2A3A;
@@ -33,10 +30,7 @@
     --photo-shadow: #F6E7EA;
 }
 
-
-
 /* ===== 2. BASE ===== */
-
 * {
     margin: 0;
     padding: 0;
@@ -75,9 +69,7 @@ main {
     padding: 3rem 1.5rem 5rem;
 }
 
-
 /* ===== 3. HEADER ===== */
-
 [data-partial="header"] {
     position: sticky;
     top: 0;
@@ -131,15 +123,12 @@ main {
     border-bottom: 2px solid transparent;
 }
 
-.main-nav a:hover,
-.main-nav a.active {
+.main-nav a:hover {
     color: var(--secondary);
     border-bottom-color: var(--primary);
 }
 
-
 /* ===== 4. ACCUEIL ===== */
-
 .hero {
     display: flex;
     align-items: center;
@@ -149,7 +138,11 @@ main {
     margin-top: -2rem;
     padding: 2rem 0;
 }
-.hero-text { padding-top: 40px; }
+
+.hero-text {
+    padding-top: 40px;
+}
+
 .hero-eyebrow {
     display: block;
     font-weight: 600;
@@ -178,29 +171,6 @@ main {
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--primary-dark);
-}
-
-#texte-anime {
-    display: inline-block;
-    transition: opacity .4s, transform .4s;
-}
-
-#texte-anime.sortie {
-    opacity: 0;
-    transform: translateY(-10px);
-}
-
-#texte-anime.entree {
-    opacity: 0;
-    transform: translateY(10px);
-    transition: none;
-}
-
-.hero-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
-    margin-bottom: 1.4rem;
 }
 
 .hero-status {
@@ -249,9 +219,7 @@ main {
     box-shadow: 18px 18px 0 var(--photo-shadow), 0 12px 30px rgba(27, 42, 58, .10);
 }
 
-
 /* ===== 5. BOUTONS ===== */
-
 .btn {
     display: inline-flex;
     align-items: center;
@@ -316,9 +284,7 @@ main {
     border-color: var(--secondary);
 }
 
-
-/* ===== 6. TITRES ET CARTES (commun) ===== */
-
+/* ===== 6. TITRES ET CARTES ===== */
 .page-section:not(.hero) {
     margin-top: 4rem;
 }
@@ -373,7 +339,6 @@ main {
 }
 
 .timeline-card h2,
-.timeline-card h3,
 .exp-card h2,
 .project-card h2,
 .skill-head h2,
@@ -413,8 +378,7 @@ main {
 }
 
 .exp-tags li,
-.project-tags li,
-.hero-stack li {
+.project-tags li {
     padding: .15rem .65rem;
     font-size: .78rem;
     font-weight: 600;
@@ -435,9 +399,7 @@ main {
     stroke-linejoin: round;
 }
 
-
 /* ===== 7. PARCOURS ===== */
-
 .timeline {
     display: flex;
     flex-direction: row-reverse;
@@ -513,9 +475,7 @@ main {
     color: var(--primary-dark);
 }
 
-
 /* ===== 8. EXPÉRIENCE ===== */
-
 .exp-list {
     display: flex;
     flex-direction: column;
@@ -547,9 +507,7 @@ main {
     list-style: disc;
 }
 
-
 /* ===== 9. PROJETS ===== */
-
 .project-card {
     display: flex;
     flex-direction: column;
@@ -595,9 +553,7 @@ main {
     color: var(--primary-dark);
 }
 
-
 /* ===== 10. COMPÉTENCES ===== */
-
 .skill-card {
     padding: 1.5rem;
 }
@@ -616,6 +572,7 @@ main {
     justify-content: center;
     width: 38px;
     height: 38px;
+    color: var(--solid);
     background: var(--surface-alt);
     border-radius: 8px;
 }
@@ -665,14 +622,7 @@ main {
     color: var(--secondary);
 }
 
-.lang-level {
-    font-size: .85rem;
-    color: var(--primary-dark);
-}
-
-
 /* ===== 11. CERTIFICATS ===== */
-
 .cert-card {
     display: flex;
     flex-direction: column;
@@ -741,13 +691,9 @@ main {
     background: rgba(12, 19, 27, .8);
 }
 
-.cert-modal.is-open {
-    display: flex;
-}
-
 .cert-modal-box {
     position: relative;
-    max-width: 730px;
+    max-width: 490px;
     max-height: 100%;
     padding: .8rem;
     background: var(--surface);
@@ -757,7 +703,7 @@ main {
 .cert-modal-box img {
     display: block;
     max-width: 100%;
-    max-height: 62vh;
+    max-height: 50vh;
     margin: 0 auto;
 }
 
@@ -766,6 +712,13 @@ main {
     text-align: center;
     font-weight: 700;
     color: var(--secondary);
+}
+
+.cert-modal-date {
+    text-align: center;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--primary-dark);
 }
 
 .cert-modal-desc {
@@ -787,12 +740,8 @@ main {
     border-radius: 50%;
     cursor: pointer;
 }
-.cert-modal-box { max-width: 490px; }
-.cert-modal-box img { max-height: 50vh; }
-.cert-modal-date { text-align: center; font-size: .8rem; font-weight: 700; color: var(--primary-dark); }
 
 /* ===== 12. CONTACT ===== */
-
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -914,9 +863,7 @@ main {
     outline: 2px solid var(--primary);
 }
 
-
 /* ===== 13. QUIZ ===== */
-
 .page-quiz .page-section {
     margin-top: 0;
 }
@@ -1032,10 +979,6 @@ main {
     cursor: pointer;
 }
 
-.option:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-}
-
 .option input {
     position: absolute;
     opacity: 0;
@@ -1068,44 +1011,12 @@ main {
     background: var(--solid);
 }
 
-.option.correct {
-    background: var(--ok-bg);
-    border-color: #2E9E6B;
-    animation: pop .4s;
-}
-
-.option.incorrect {
-    background: var(--ko-bg);
-    border-color: #D64545;
-    animation: shake .4s;
-}
-
-.option.correct .option-letter {
-    color: #FFF;
-    background: #2E9E6B;
-}
-
-.option.incorrect .option-letter {
-    color: #FFF;
-    background: #D64545;
-}
-
 .feedback {
     margin-top: 1rem;
     padding: .8rem 1rem;
     font-size: .9rem;
     font-weight: 600;
     border-radius: 8px;
-}
-
-.feedback.ok {
-    color: var(--ok);
-    background: var(--ok-bg);
-}
-
-.feedback.ko {
-    color: var(--ko);
-    background: var(--ko-bg);
 }
 
 .score-ring {
@@ -1116,9 +1027,7 @@ main {
     height: 170px;
     margin: 1.5rem auto;
     border-radius: 50%;
-    background:
-        radial-gradient(closest-side, var(--surface) 78%, transparent 80%),
-        conic-gradient(var(--primary) var(--pct), var(--surface-alt) 0);
+    background: radial-gradient(closest-side, var(--surface) 78%, transparent 80%), conic-gradient(var(--primary) var(--pct), var(--surface-alt) 0);
 }
 
 .score-ring span {
@@ -1158,19 +1067,14 @@ main {
     color: var(--secondary);
 }
 
-.confetti {
-    position: fixed;
-    top: -20px;
-    z-index: 999;
-    width: 10px;
-    height: 16px;
-    pointer-events: none;
-    animation: chute linear forwards;
+@keyframes bounce {
+    50% {
+        transform: translateY(-8px);
+    }
+
 }
 
-
 /* ===== 14. FOOTER ===== */
-
 .site-footer {
     color: #C3CCD5;
     background: var(--footer);
@@ -1245,32 +1149,7 @@ main {
     text-align: center;
 }
 
-/* ===== 16. ANIMATIONS ===== */
-
-@keyframes chute {
-    to {
-        top: 105vh;
-        margin-left: 60px;
-        opacity: .8;
-    }
-}
-
-@keyframes bounce {
-    50% { transform: translateY(-8px); }
-}
-
-@keyframes pop {
-    50% { transform: scale(1.03); }
-}
-
-@keyframes shake {
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
-}
-
-
-/* ===== 17. RESPONSIVE ===== */
-
+/* ===== 15. RESPONSIVE ===== */
 @media (max-width: 1000px) {
     .projects-grid,
     .skills-grid,
@@ -1287,12 +1166,14 @@ main {
         width: 100%;
         grid-template-columns: repeat(2, 1fr);
     }
+
 }
 
 @media (max-width: 900px) {
     .contact-grid {
         grid-template-columns: 1fr;
     }
+
 }
 
 @media (max-width: 800px) {
@@ -1314,6 +1195,7 @@ main {
         height: auto;
         margin-top: 0;
     }
+
 }
 
 @media (max-width: 768px) {
@@ -1337,11 +1219,11 @@ main {
         text-align: center;
     }
 
-    .hero-stack,
     .hero-buttons,
     .socials {
         justify-content: center;
     }
+
 }
 
 @media (max-width: 640px) {
@@ -1352,6 +1234,7 @@ main {
     .form-grid {
         grid-template-columns: 1fr;
     }
+
 }
 
 @media (hover: none) {
@@ -1362,6 +1245,7 @@ main {
         background: none;
         opacity: 1;
     }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1372,12 +1256,5 @@ main {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
     }
+
 }
-/* ===== VIE ASSOCIATIVE ===== */
-.asso-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; margin-top: 2rem; }
-.asso-card { display: flex; gap: 1.2rem; padding: 1.8rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
-.asso-card:hover { border-color: var(--primary); box-shadow: var(--shadow); }
-.asso-icon { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 52px; height: 52px; font-size: 1.5rem; background: var(--surface-alt); border-radius: 10px; }
-.asso-role { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--primary-dark); }
-.asso-card h2 { margin: .3rem 0 .6rem; font-size: 1.15rem; color: var(--secondary); }
-.asso-card p { font-size: .95rem; }
