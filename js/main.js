@@ -14,10 +14,10 @@ if (dansPages) {
 
 // Charge le header ou le footer
 function chargerPartial(element) {
-  var nom = element.getAttribute('data-partial');
+  var nom = element.getAttribute('data-partial');//header ou footer
 
-  fetch(racine + 'pages/' + nom + '.html')   // HORS COURS
-    .then(function (reponse) {
+  fetch(racine + 'pages/' + nom + '.html')   // pour chercher le fichier dans page 
+    .then(function (reponse) {//il va lire la reponse
       return reponse.text();
     })
     .then(function (html) {
@@ -32,7 +32,7 @@ function chargerPartial(element) {
 
 // Charge une section dans la page d'accueil
 function chargerSection(element) {
-  fetch(element.getAttribute('data-include'))   // HORS COURS
+  fetch(element.getAttribute('data-include'))   
     .then(function (reponse) {
       return reponse.text();
     })

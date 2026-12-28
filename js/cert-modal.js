@@ -1,7 +1,6 @@
 /* ===== Pop-up certificats ===== */
 
 function ouvrirCert(image, titre, date, description) {
-  // Sur l'accueil, on enlève le "../" (dansPages vient de main.js)
   if (!dansPages) {
     image = image.replace('../', '');
   }
