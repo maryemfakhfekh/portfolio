@@ -89,12 +89,19 @@ function valider() {
     var boutons = document.getElementById("quiz-form").reponse;
     var choix;
 
-for (var j = 0; j < item.options.length; j++) {
-        ecrire("texte" + j, item.options[j]);
+    for (var i = 0; i < boutons.length; i++) {
+        if (boutons[i].checked) {
+            choix = i;
+        }
     }
 
-    afficher("feedback", "none");
-    ecrire("btn-valider", "Valider ma réponse");
+    if (choix === undefined) {
+        alert("Choisis une réponse !");
+        return;
+    }
+
+    choixDonnes.push(choix);
+    document.getElementById("option" + item.answer).style.border = "2px solid green";
 
     var message;
     if (choix === item.answer) {
